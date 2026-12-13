@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Queue []int
 
 func (q *Queue) Push(v int) {
@@ -15,4 +17,14 @@ func (q *Queue) Pop() (int, bool) {
 	return v, true
 }
 
-func main() {}
+func main() {
+	var q Queue
+	q.Push(2)
+	q.Push(3)
+	q.Push(4)
+
+	fmt.Println(q)
+	v, _ := q.Pop()
+	fmt.Println(v)
+	fmt.Println(q)
+}
