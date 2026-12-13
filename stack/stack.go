@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Stack []int
 
 func (s *Stack) Push(v int) {
@@ -22,4 +24,14 @@ func (s Stack) Peek() (int, bool) {
 	return s[len(s)-1], true
 }
 
-func main() {}
+func main() {
+	var s Stack
+	s.Push(4)
+	s.Push(3)
+	s.Push(2)
+
+	fmt.Println(s)
+	v, _ := s.Pop()
+	fmt.Println(v)
+	fmt.Println(s)
+}
