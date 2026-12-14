@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Node struct {
 	Children map[rune]*Node
 	Terminal bool
@@ -76,4 +78,15 @@ func (t *Trie) Contains(w string) bool {
 	return n != nil && n.Terminal
 }
 
-func main() {}
+func main() {
+	t := NewTrie()
+	for _, word := range []string{"car", "cat", "cart", "dog"} {
+		t.Insert(word)
+	}
+	fmt.Println(t.Contains("car"))
+	fmt.Println(t.Contains("ca"))
+	fmt.Println(t.HasPrefix("ca"))
+	fmt.Println(t.WithPrefix("ca"))
+	fmt.Println(t.WithPrefix("do"))
+	fmt.Println(t.WithPrefix("z"))
+}
